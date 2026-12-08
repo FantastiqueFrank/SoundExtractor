@@ -1,0 +1,51 @@
+# Python environments and generated files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Test, lint and coverage output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Runtime data, downloaded tools and local verification artifacts
+/data/
+/tools/
+/.tmp/
+*.log
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.part
+*.ytdl
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+cookies*.txt
+*.cookies
+*.pem
+*.key
+.codex/
+.agents/
+.aws/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini

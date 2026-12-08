@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c1220">
+  <title>声屿 Sound Extract · 视频转音频</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="声屿首页"><img src="/static/icon.svg" alt=""><span>声屿<span class="brand-en">SOUND EXTRACT</span></span></a>
+      <span id="engine" class="engine">正在检查处理引擎</span>
+    </header>
+    <main>
+      <section class="intro">
+        <div class="intro-copy"><div class="eyebrow">让喜欢的声音，留在身边</div><h1>从视频里，<br>留下一段<span>好声音。</span></h1><p>粘贴 B 站链接，或放入本地视频。<br>提取音轨，保存为你需要的音频格式。</p><div class="feature-row"><span>本机处理</span><span>多格式导出</span><span>原始音轨保留</span></div></div>
+        <div class="sound-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="record"><div class="record-core"><span>声</span></div></div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="art-label">JUST THE SOUND.</span></div>
+      </section>
+      <section class="workspace" aria-label="创建提取任务">
+        <form id="extract-form">
+          <div class="input-panel">
+            <div class="tabs" role="tablist" aria-label="视频来源"><button class="tab active" id="link-tab" type="button" role="tab" aria-selected="true" aria-controls="link-panel">B 站链接</button><button class="tab" id="file-tab" type="button" role="tab" aria-selected="false" aria-controls="file-panel">本地视频</button></div>
+            <div id="link-panel" role="tabpanel" aria-labelledby="link-tab"><label for="video-url" class="field-label">视频链接或 BV 号</label><div class="url-input"><span aria-hidden="true">↗</span><input id="video-url" type="text" autocomplete="off" placeholder="https://www.bilibili.com/video/BV…" maxlength="2048" spellcheck="false"></div><p class="hint">支持公开视频与分 P 链接；短链接请先在浏览器中打开。</p><button id="use-example" class="example" type="button">试一试：感電 · 4 分 23 秒</button></div>
+            <div id="file-panel" role="tabpanel" aria-labelledby="file-tab" hidden><label class="drop-zone" id="drop-zone" for="video-file"><span class="upload-symbol" aria-hidden="true">＋</span><strong id="file-label">拖入视频，或点击选择</strong><span id="file-description">MP4 / MKV / MOV / AVI / WebM 等，最大 2 GB</span><input id="video-file" type="file" accept=".mp4,.mkv,.mov,.avi,.webm,.m4v,.flv,.ts,.mts,.m2ts,.mpeg,.mpg,.wmv,.3gp"></label><button id="clear-file" class="example" type="button" hidden>移除所选文件</button></div>
+            <div class="source-note"><span class="note-icon" aria-hidden="true">◉</span><p>上传和音频转换均在你的电脑上进行。<br>链接模式仅向 B 站请求视频和音轨。</p></div>
+          </div>
+          <div class="output-panel"><div class="panel-heading"><h2>输出设置</h2><span>可多选</span></div><fieldset class="formats"><legend class="sr-only">选择输出格式</legend>
+            <label class="format-card"><input type="checkbox" name="format" value="mp3" checked><span><strong>MP3</strong><small>通用播放</small></span><b aria-hidden="true">✓</b></label>
+            <label class="format-card"><input type="checkbox" name="format" value="m4a"><span><strong>M4A</strong><small>AAC 编码</small></span><b aria-hidden="true">✓</b></label>
+            <label class="format-card"><input type="checkbox" name="format" value="wav"><span><strong>WAV</strong><small>PCM 音频</small></span><b aria-hidden="true">✓</b></label>
+            <label class="format-card"><input type="checkbox" name="format" value="flac"><span><strong>FLAC</strong><small>无损编码</small></span><b aria-hidden="true">✓</b></label>
+            <label class="format-card"><input type="checkbox" name="format" value="opus"><span><strong>Opus</strong><small>高效压缩</small></span><b aria-hidden="true">✓</b></label>
+            <label class="format-card"><input type="checkbox" name="format" value="original"><span><strong>原始音轨</strong><small>不重新编码</small></span><b aria-hidden="true">✓</b></label>
+          </fieldset><div class="select-row"><label>音质<select id="quality"><option value="high">高音质</option><option value="standard">标准音质</option></select></label><label>音轨序号<input id="audio-track" type="number" value="1" min="1" max="32" step="1"></label></div><p id="quality-note" class="hint quality-note">MP3 320 kbps · AAC 256 kbps · Opus 192 kbps</p><p class="hint">WAV / FLAC 不会提升源音质；默认提取第 1 条音轨。</p><button id="submit" type="submit" class="primary">开始提取<span aria-hidden="true">♫</span></button><div id="upload-progress" class="upload-progress" hidden><progress max="100" value="0"></progress><span></span></div><div id="form-error" class="error" role="alert" hidden></div></div>
+        </form>
+      </section>
+      <section class="history" aria-labelledby="history-title"><div class="history-heading"><div><h2 id="history-title">提取记录 <span id="job-count">0</span></h2><p>文件和记录保留 7 天，到期自动清理。</p></div><button class="text-button" id="refresh" type="button">刷新记录</button></div><div id="connection-error" class="error" role="status" hidden></div><div id="jobs" aria-live="polite"></div><div id="empty-state" class="empty"><div aria-hidden="true">≋</div><strong>下一段好声音，从这里开始</strong><p>提取完成后，可以在这里试听和下载。</p></div></section>
+    </main>
+    <footer><span>声屿 · Sound Extract</span><span>请仅处理你有权下载和使用的内容。</span></footer>
+  </div>
+  <div id="player" class="player" hidden><div><strong id="player-title"></strong><span id="player-format"></span></div><audio id="audio-player" controls preload="metadata"></audio><button id="close-player" type="button" aria-label="关闭试听">×</button><span id="player-error" hidden>此格式无法在浏览器中播放，请下载试听。</span></div>
+</body>
+</html>
